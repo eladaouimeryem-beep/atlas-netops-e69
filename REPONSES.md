@@ -15,8 +15,8 @@ corps de la réponse : un JSON avec la clé "Token".
 2. raise_for_status() déclenche une erreur si le code HTTP est 4xx ou 5xx.
 3. Pour ne pas exposer les mots de passe dans le code ou dans Git.
 4. Sans vérification du certificat, un attaquant peut se faire passer pour le serveur et intercepter les identifiants.
-## Niveau 2
 
+# Niveau 2
 1. Non : les trois ressources ont une clé "response", mais son contenu diffère. La santé des clients est la plus difficile à lire car elle est imbriquée (response, scoreDetail, scoreCategory.value).
 
 2. Le rapport fait 5 requêtes : 1 POST pour le jeton et 4 GET. Pour aller plus vite : réutiliser le jeton, utiliser requests.Session() et lancer les GET en parallèle.
