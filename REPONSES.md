@@ -15,3 +15,12 @@ corps de la réponse : un JSON avec la clé "Token".
 2. raise_for_status() déclenche une erreur si le code HTTP est 4xx ou 5xx.
 3. Pour ne pas exposer les mots de passe dans le code ou dans Git.
 4. Sans vérification du certificat, un attaquant peut se faire passer pour le serveur et intercepter les identifiants.
+## Niveau 2
+
+1. Non : les trois ressources ont une clé "response", mais son contenu diffère. La santé des clients est la plus difficile à lire car elle est imbriquée (response, scoreDetail, scoreCategory.value).
+
+2. Le rapport fait 5 requêtes : 1 POST pour le jeton et 4 GET. Pour aller plus vite : réutiliser le jeton, utiliser requests.Session() et lancer les GET en parallèle.
+
+3. Avec SNMP, on interroge chaque équipement et on interprète les valeurs soi-même. Catalyst Center centralise les données, calcule des scores de santé, classe les incidents par priorité et les expose par une API REST.
+
+Preuve de l'alerte : la sandbox donne un score de 100. L'alerte étant levée si le score est inférieur au seuil, j'ai utilisé un seuil de 101 au lieu de 100.
