@@ -32,3 +32,9 @@ Niveau réalisé en mode plan B (sandbox injoignable, voir README). Les réponse
 2. PUT crée ou remplace la ressource à une URL connue (idempotent). PATCH modifie une partie d'une ressource. POST crée un élément sous le parent et échoue (409) s'il existe déjà.
 3. Oui, c'est le même modèle YANG (ietf-interfaces et ietf-ip), encodé en JSON par RESTCONF et en XML par NETCONF.
 4. Attendu : interface Loopback169, avec la description « Projet Atlas - etudiant E69 » et ip address 10.100.69.1 255.255.255.255.
+
+# Niveau 4
+1. Le second deployer renvoie encore 200, sans erreur ni doublon : l'APIC compare le modèle à l'existant. C'est l'idempotence, on peut relancer le script sans risque.
+2. L'EPG db fournit le contrat et l'EPG web le consomme. Un flux HTTP de web vers db est bloqué, car le contrat autorise seulement TCP 5432.
+3. L'interface montre les mêmes objets que le JSON, avec la même arborescence : tenant, VRF, bridge domain, profil applicatif, EPG et contrat.
+4. Au niveau 4, on décrit une intention et l'APIC l'applique au fabric. Au niveau 3, on configure un équipement précis.
