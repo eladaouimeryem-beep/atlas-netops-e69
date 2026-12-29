@@ -19,7 +19,7 @@ def lire(chemin, token, fichier_planb):
     return r.json()["response"]
 
 def equipements(token):
-    return lire("/dna/intent/api/v1/network-device", token, "A_REMPLACER.json")
+    return lire("/dna/intent/api/v1/network-device", token, "dnac_network_device.json")
 
 def main():
     token = None if PLAN_B else jeton()

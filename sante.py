@@ -1,7 +1,7 @@
 """Niveau 2 : superviser le campus Atlas et produire rapport_sante.md."""
 from datetime import datetime
 
-from commun import executer
+from commun import PLAN_B, executer
 from inventaire import equipements, jeton, lire
 
 SEUIL_SANTE = 80  # mettre 100 pour la preuve « alerte de score »
@@ -90,7 +90,7 @@ def construire_rapport(reseau, appareils, clients, incidents):
 
 
 def main():
-    token = jeton()
+    token = None if PLAN_B else jeton()
     rapport = construire_rapport(sante_reseau(token), equipements(token),
                                  sante_clients(token), incidents_ouverts(token))
     with open(FICHIER, "w", encoding="utf-8") as f:
