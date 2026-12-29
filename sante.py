@@ -8,9 +8,9 @@ SEUIL_SANTE = 80  # mettre 100 pour la preuve « alerte de score »
 FICHIER = "rapport_sante.md"
 
 # A VERIFIER : mettre les noms exacts des fichiers du dossier planb
-PLANB_RESEAU = "network_health.json"
-PLANB_CLIENTS = "client_health.json"
-PLANB_INCIDENTS = "issues.json"
+PLANB_RESEAU = "dnac_network_health.json"
+PLANB_CLIENTS = "dnac_client_health.json"
+PLANB_INCIDENTS = "dnac_issues.json"
 
 
 def sante_reseau(token):

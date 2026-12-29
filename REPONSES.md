@@ -24,3 +24,11 @@ corps de la réponse : un JSON avec la clé "Token".
 3. Avec SNMP, on interroge chaque équipement et on interprète les valeurs soi-même. Catalyst Center centralise les données, calcule des scores de santé, classe les incidents par priorité et les expose par une API REST.
 
 Preuve de l'alerte : la sandbox donne un score de 100. L'alerte étant levée si le score est inférieur au seuil, j'ai utilisé un seuil de 101 au lieu de 100.
+
+# Niveau 3
+Niveau réalisé en mode plan B (sandbox injoignable, voir README). Les réponses 1 et 4 sont les résultats attendus, non observés sur un routeur réel.
+
+1. Attendu : 201 au premier creer (interface créée), puis 204 au second, car elle existe déjà et elle est remplacée sans contenu en retour.
+2. PUT crée ou remplace la ressource à une URL connue (idempotent). PATCH modifie une partie d'une ressource. POST crée un élément sous le parent et échoue (409) s'il existe déjà.
+3. Oui, c'est le même modèle YANG (ietf-interfaces et ietf-ip), encodé en JSON par RESTCONF et en XML par NETCONF.
+4. Attendu : interface Loopback169, avec la description « Projet Atlas - etudiant E69 » et ip address 10.100.69.1 255.255.255.255.
